@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "./Reveal";
+import { LiquidReveal } from "./LiquidReveal";
 
 const elsewhere = [
   { label: "GitHub", href: "https://github.com/angadsingharora" },
@@ -7,9 +8,11 @@ const elsewhere = [
   { label: "Email", href: "mailto:angadsingharora@gmail.com" },
 ];
 
-export function Intro() {
+/* Rendered twice: once as the real intro, once inside LiquidReveal as the
+   flipped-theme copy the cursor uncovers. Keep it free of ids. */
+function IntroBody() {
   return (
-    <section className="mx-auto max-w-page px-6 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
+    <div className="mx-auto max-w-page px-6 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
       <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-16">
         <div>
           <Reveal>
@@ -68,6 +71,17 @@ export function Intro() {
           />
         </Reveal>
       </div>
+    </div>
+  );
+}
+
+export function Intro() {
+  return (
+    <section className="relative">
+      <IntroBody />
+      <LiquidReveal>
+        <IntroBody />
+      </LiquidReveal>
     </section>
   );
 }

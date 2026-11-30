@@ -25,6 +25,35 @@
   --accent: 226 121 94;
 }
 
+/* The opposite theme's tokens, for the layer the liquid cursor uncovers
+   (LiquidReveal.tsx). Keep in sync with the two blocks above. */
+.theme-flip {
+  --paper: 15 15 14;
+  --surface: 24 23 21;
+  --ink: 235 232 226;
+  --muted: 154 149 140;
+  --faint: 124 119 111;
+  --rule: 43 41 38;
+  --accent: 226 121 94;
+}
+
+.dark .theme-flip {
+  --paper: 252 251 249;
+  --surface: 246 244 240;
+  --ink: 26 25 23;
+  --muted: 106 102 95;
+  --faint: 124 120 112;
+  --rule: 227 222 214;
+  --accent: 176 74 47;
+}
+
+.liquid-layer {
+  -webkit-mask-image: linear-gradient(transparent, transparent);
+  mask-image: linear-gradient(transparent, transparent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
