@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "./Reveal";
+import { LastPlayed } from "./LastPlayed";
 
 const elsewhere = [
   { label: "GitHub", href: "https://github.com/angadsingharora" },
@@ -57,15 +58,17 @@ export function Intro() {
           </Reveal>
         </div>
 
-        <Reveal delay={80} className="order-first lg:order-none">
+        {/* Headshot and widget share one column width so their edges line up. */}
+        <Reveal delay={80} className="order-first w-[224px] max-w-full lg:order-none">
           <Image
             src="/headshot.png"
             alt="Angad Singh Arora"
-            width={148}
-            height={148}
+            width={224}
+            height={224}
             priority
-            className="h-[104px] w-[104px] rounded-sm object-cover saturate-[0.9] transition-[filter] duration-300 hover:saturate-100 sm:h-[132px] sm:w-[132px]"
+            className="aspect-square w-full rounded-sm object-cover saturate-[0.9] transition-[filter] duration-300 hover:saturate-100"
           />
+          <LastPlayed />
         </Reveal>
       </div>
     </section>
