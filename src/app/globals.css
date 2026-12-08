@@ -226,16 +226,6 @@ body.warm::after {
   to { opacity: 1; transform: none; }
 }
 
-/* Record behind the album sleeve in the last-played widget. The conic
-   sheen is what makes the rotation visible. */
-.vinyl {
-  background:
-    radial-gradient(circle, rgb(var(--paper)) 0 1.5px, rgb(var(--accent)) 1.5px 6.5px, transparent 7px),
-    repeating-radial-gradient(circle, transparent 0 1.5px, rgb(255 255 255 / 0.07) 1.5px 2px),
-    conic-gradient(#141414 0deg, #4a4a4a 35deg, #141414 75deg, #141414 180deg, #4a4a4a 215deg, #141414 255deg);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
-}
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

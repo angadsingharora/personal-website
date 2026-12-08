@@ -55,27 +55,26 @@ export function LastPlayed() {
       aria-label={`${track.isPlaying ? "Now playing" : "Last played"} on Spotify: ${track.title} by ${track.artist}`}
       className="group mt-4 flex w-full items-center gap-3 motion-safe:animate-[fadeIn_400ms_ease-out]"
     >
-      {/* Sleeve with a record peeking out; it spins while a track is
-          playing, and on hover otherwise. */}
-      <span aria-hidden className="relative h-10 w-[58px] shrink-0">
-        <span
-          className={`vinyl absolute left-[18px] top-0 h-10 w-10 rounded-full ${
-            track.isPlaying
-              ? "motion-safe:animate-[spin_3s_linear_infinite]"
-              : "motion-safe:group-hover:animate-[spin_3s_linear_infinite]"
-          }`}
-        />
-        {track.albumImageUrl ? (
+      {/* The album cover is the disc: round, with a spindle hole. It spins
+          while a track is playing, and on hover otherwise. */}
+      <span
+        aria-hidden
+        className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-surface ring-1 ring-rule ${
+          track.isPlaying
+            ? "motion-safe:animate-[spin_4s_linear_infinite]"
+            : "motion-safe:group-hover:animate-[spin_4s_linear_infinite]"
+        }`}
+      >
+        {track.albumImageUrl && (
           <Image
             src={track.albumImageUrl}
             alt=""
-            width={40}
-            height={40}
-            className="relative h-10 w-10 rounded-sm object-cover shadow-[2px_0_6px_rgb(0_0_0/0.35)] saturate-[0.9] transition-[filter] duration-300 group-hover:saturate-100"
+            width={44}
+            height={44}
+            className="h-full w-full object-cover saturate-[0.9] transition-[filter] duration-300 group-hover:saturate-100"
           />
-        ) : (
-          <span className="relative block h-10 w-10 rounded-sm bg-surface" />
         )}
+        <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper ring-1 ring-black/40" />
       </span>
       <span className="min-w-0">
         <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
