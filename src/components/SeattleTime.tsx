@@ -22,7 +22,7 @@ export function SeattleTime() {
 
   return (
     <p>
-      I&apos;m based in Seattle, Washington, where it&apos;s currently{" "}
+      I&apos;m based in Seattle, where it&apos;s currently{" "}
       <time
         className={`whitespace-nowrap text-ink transition-opacity duration-300 ${
           time ? "opacity-100" : "opacity-0"
