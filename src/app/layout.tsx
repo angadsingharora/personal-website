@@ -19,7 +19,7 @@ const serif = Newsreader({
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://angadsingharora.com"),
+  metadataBase: new URL("https://www.angad.live"),
   title: "Angad Singh Arora",
   description:
     "Computer science student at the University of Washington. I build things: a language platform, a battery simulation, a prediction market app.",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Angad Singh Arora",
     description: "Computer science student at the University of Washington.",
   },

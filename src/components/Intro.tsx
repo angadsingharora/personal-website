@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { LastPlayed } from "./LastPlayed";
+import { GitHubActivity } from "./GitHubActivity";
 import { SeattleTime } from "./SeattleTime";
 
 const elsewhere = [
@@ -73,6 +74,7 @@ export function Intro() {
             className="aspect-square w-full rounded-sm object-cover saturate-[0.9] transition-[filter] duration-300 hover:saturate-100"
           />
           <LastPlayed />
+          <GitHubActivity />
         </Reveal>
       </div>
     </section>

@@ -3,17 +3,9 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { SpotifyTrack } from "@/app/api/spotify/route";
+import { ago } from "@/lib/ago";
 
 const POLL_MS = 60_000;
-
-function ago(iso: string) {
-  const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60_000));
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
-  const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.round(hours / 24)}d ago`;
-}
 
 /* Renders nothing until Spotify answers, and nothing at all if the API
    route is unconfigured or failing, so the intro never shows a broken box. */
