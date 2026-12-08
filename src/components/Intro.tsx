@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { LastPlayed } from "./LastPlayed";
+import { SeattleTime } from "./SeattleTime";
 
 const elsewhere = [
   { label: "GitHub", href: "https://github.com/angadsingharora" },
@@ -31,6 +32,9 @@ export function Intro() {
                 I study computer science at the University of Washington, and build
                 across research, startups, and hackathons.
               </p>
+            </Reveal>
+            <Reveal delay={120}>
+              <SeattleTime />
             </Reveal>
           </div>
 
