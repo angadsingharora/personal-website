@@ -11,14 +11,14 @@ type Role = {
 
 const roles: Role[] = [
   {
-    years: "2026 to now",
+    years: "June to Sep 2026",
     title: "Software Engineering Intern",
     org: "Dosu",
     href: "https://dosu.dev",
     note: "Built a GTM operations agent that cut manual account research time by about 40%. Also work on agent orchestration and RAG pipelines.",
   },
   {
-    years: "Early 2026",
+    years: "Jan to March 2026",
     title: "AI Engineer",
     org: "Cue",
     note: "Architected a smart-glasses system for real-time communication coaching, processing video at 60 FPS with sub-250ms visual latency.",
