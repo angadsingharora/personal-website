@@ -21,6 +21,7 @@ const roles: Role[] = [
     years: "Jan to March 2026",
     title: "AI Engineer",
     org: "Cue",
+    href: "https://speakwithcue.com",
     note: "Architected a smart-glasses system for real-time communication coaching, processing video at 60 FPS with sub-250ms visual latency.",
   },
   {
