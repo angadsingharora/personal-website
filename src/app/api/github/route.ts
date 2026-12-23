@@ -1,39 +1,63 @@
 import { NextResponse } from "next/server";
 
-/* Public GitHub activity for the intro: the most recent push and a
-   four-week grid of daily activity. Uses the unauthenticated events API
-   (public repos only), cached for 15 minutes so it stays well inside the
-   rate limit. Set GITHUB_TOKEN to raise that limit if it ever matters. */
+/* Public GitHub activity for the intro: the most recently pushed repo and
+   a four-week grid of daily contributions. The grid is read from the same
+   contribution calendar GitHub draws on the profile page, and the push
+   time from the repos API. (The public events feed this used before lags
+   by days and drops pushes, so both numbers went stale.) Cached for 15
+   minutes. Set GITHUB_TOKEN to raise the REST rate limit if it matters. */
 
 export const revalidate = 900;
 
 const USER = "angadsingharora";
 const DAYS = 28;
-const COUNTED = new Set([
-  "PushEvent",
-  "PullRequestEvent",
-  "CreateEvent",
-  "IssuesEvent",
-  "ReleaseEvent",
-  "PublicEvent",
-]);
 
 export type GitHubActivity = {
   available: true;
-  /** Oldest day first, DAYS entries, events per Pacific-time day. */
+  /** Oldest day first, DAYS entries, contributions per day. */
   days: number[];
   lastPush: { repo: string; url: string; at: string } | null;
 };
 
-type Event = { type: string; created_at: string; repo: { name: string } };
+type Repo = { name: string; html_url: string; pushed_at: string | null };
 
 const pacificDay = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Los_Angeles",
 });
 
-async function page(n: number): Promise<Event[]> {
+/* date (YYYY-MM-DD) -> contribution count, parsed from the calendar markup:
+   each day is a <td data-date id>, and its count sits in a <tool-tip for=id>
+   reading "3 contributions on …" or "No contributions on …". */
+async function calendar(): Promise<Map<string, number>> {
+  const res = await fetch(`https://github.com/users/${USER}/contributions`, {
+    headers: { "X-Requested-With": "XMLHttpRequest" },
+    next: { revalidate },
+  });
+  if (!res.ok) throw new Error(`GitHub calendar failed: ${res.status}`);
+  const html = await res.text();
+
+  const dateById = new Map<string, string>();
+  for (const [tag] of Array.from(html.matchAll(/<td\b[^>]*ContributionCalendar-day[^>]*>/g))) {
+    const date = tag.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    const id = tag.match(/\bid="([^"]+)"/)?.[1];
+    if (date && id) dateById.set(id, date);
+  }
+
+  const counts = new Map<string, number>();
+  const tips = html.matchAll(
+    /<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*(\d+|No) contributions?\b/g
+  );
+  for (const [, id, n] of Array.from(tips)) {
+    const date = dateById.get(id);
+    if (date) counts.set(date, n === "No" ? 0 : Number(n));
+  }
+  if (counts.size === 0) throw new Error("GitHub calendar: no days parsed");
+  return counts;
+}
+
+async function lastPushed(): Promise<Repo | undefined> {
   const res = await fetch(
-    `https://api.github.com/users/${USER}/events/public?per_page=100&page=${n}`,
+    `https://api.github.com/users/${USER}/repos?sort=pushed&per_page=1`,
     {
       headers: {
         Accept: "application/vnd.github+json",
@@ -44,40 +68,24 @@ async function page(n: number): Promise<Event[]> {
       next: { revalidate },
     }
   );
-  if (!res.ok) throw new Error(`GitHub events failed: ${res.status}`);
-  return res.json();
+  if (!res.ok) throw new Error(`GitHub repos failed: ${res.status}`);
+  return (await res.json())[0];
 }
 
 export async function GET() {
   try {
-    const events = (await Promise.all([page(1), page(2)])).flat();
+    const [counts, repo] = await Promise.all([calendar(), lastPushed()]);
 
-    const index = new Map<string, number>();
-    for (let i = 0; i < DAYS; i++) {
+    const days = Array.from({ length: DAYS }, (_, i) => {
       const day = new Date(Date.now() - (DAYS - 1 - i) * 86_400_000);
-      index.set(pacificDay.format(day), i);
-    }
-
-    const days = new Array<number>(DAYS).fill(0);
-    for (const e of events) {
-      if (!COUNTED.has(e.type)) continue;
-      const i = index.get(pacificDay.format(new Date(e.created_at)));
-      if (i !== undefined) days[i]++;
-    }
-
-    const push = events
-      .filter((e) => e.type === "PushEvent")
-      .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+      return counts.get(pacificDay.format(day)) ?? 0;
+    });
 
     const body: GitHubActivity = {
       available: true,
       days,
-      lastPush: push
-        ? {
-            repo: push.repo.name.split("/")[1] ?? push.repo.name,
-            url: `https://github.com/${push.repo.name}`,
-            at: push.created_at,
-          }
+      lastPush: repo?.pushed_at
+        ? { repo: repo.name, url: repo.html_url, at: repo.pushed_at }
         : null,
     };
     return NextResponse.json(body);
