@@ -69,7 +69,7 @@ export function Experience() {
                       href={role.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline decoration-rule underline-offset-4 transition-colors hover:decoration-accent"
+                      className="tap underline decoration-rule underline-offset-4 transition-colors hover:decoration-accent"
                     >
                       {role.org}
                     </a>

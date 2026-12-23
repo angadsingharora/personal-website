@@ -84,7 +84,7 @@ export function ProjectRail({ projects }: { projects: Project[] }) {
         ref={trackRef}
         data-start={pos.atStart}
         data-end={pos.atEnd}
-        className="project-rail -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0"
+        className="project-rail -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto overscroll-x-contain px-6 pb-4 sm:mx-0 sm:scroll-px-0 sm:px-0"
       >
         {projects.map((project) => (
           <li key={project.name} className="w-[82%] shrink-0 snap-start sm:w-[19rem]">
@@ -113,7 +113,7 @@ function RailButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid h-8 w-8 place-items-center rounded-full border border-rule text-[14px] text-muted transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35"
+      className="grid h-10 w-10 place-items-center rounded-full border sm:h-8 sm:w-8 border-rule text-[14px] text-muted transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35"
     >
       <span aria-hidden>{children}</span>
     </button>
@@ -157,7 +157,7 @@ function ExternalLinks({ links, className = "" }: { links?: Project["links"]; cl
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[13px] text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+          className="tap text-[13px] text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
         >
           {link.label}
           <span aria-hidden className="ml-1">↗</span>
@@ -208,7 +208,7 @@ function ProjectTile({ project }: { project: Project }) {
           onClick={open}
           aria-haspopup="dialog"
           aria-label={`Read more about ${project.name}`}
-          className="text-[13px] text-ink underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+          className="tap text-[13px] text-ink underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
         >
           Read more
         </button>
@@ -220,22 +220,23 @@ function ProjectTile({ project }: { project: Project }) {
         aria-labelledby={`${slug(project.name)}-title`}
         onClose={() => (document.documentElement.style.overflow = "")}
         onClick={(e) => e.target === dialogRef.current && close()}
-        className="project-dialog m-auto w-[min(40rem,calc(100vw-2rem))] max-h-[min(88vh,52rem)] overflow-y-auto rounded-lg border border-rule bg-paper p-0 text-ink shadow-2xl"
+        className="project-dialog m-auto w-[min(40rem,calc(100vw-2rem))] max-h-[min(88dvh,52rem)] overflow-y-auto rounded-lg border border-rule bg-paper p-0 text-ink shadow-2xl"
       >
-        <div className="p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-6">
-            <p className="pt-1 font-mono text-[11.5px] tracking-wide text-faint">{project.when}</p>
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close"
-              className="-mr-2 -mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-[18px] text-muted transition-colors hover:bg-surface hover:text-ink"
-            >
-              <span aria-hidden>×</span>
-            </button>
-          </div>
+        {/* The date and close button stay pinned while the write-up scrolls. */}
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-6 bg-paper px-6 pb-2 pt-4 sm:px-8 sm:pt-6">
+          <p className="font-mono text-[11.5px] tracking-wide text-faint">{project.when}</p>
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            className="-mr-2 grid h-10 w-10 shrink-0 place-items-center rounded-full text-[18px] text-muted transition-colors hover:bg-surface hover:text-ink"
+          >
+            <span aria-hidden>×</span>
+          </button>
+        </div>
 
-          <h3 id={`${slug(project.name)}-title`} className="mt-2 text-[1.75rem] leading-tight">
+        <div className="px-6 pb-6 sm:px-8 sm:pb-8">
+          <h3 id={`${slug(project.name)}-title`} className="text-[1.75rem] leading-tight">
             {project.name}
           </h3>
           <p className="mt-2 text-[15.5px] leading-relaxed text-ink/85">{project.summary}</p>

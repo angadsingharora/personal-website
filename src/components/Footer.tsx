@@ -18,7 +18,7 @@ export function Footer() {
           type="button"
           onClick={() => setWarm((v) => !v)}
           aria-pressed={warm}
-          className="self-start font-mono transition-colors hover:text-accent"
+          className="tap self-start font-mono transition-colors hover:text-accent"
           title="Nothing important happens here"
         >
           © {new Date().getFullYear()} Angad Singh Arora

@@ -12,10 +12,21 @@ const elsewhere = [
 
 export function Intro() {
   return (
-    <section className="mx-auto max-w-page px-6 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-      <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-16">
+    <section className="mx-auto max-w-page px-6 pb-14 pt-10 sm:px-8 sm:pb-28 sm:pt-24">
+      <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-16">
         <div>
-          <Reveal>
+          {/* Below lg the headshot shrinks to an avatar beside the greeting,
+              so the intro starts at the top of a phone screen. */}
+          <Reveal className="flex items-center gap-4">
+            <Image
+              src="/headshot.png"
+              alt="Angad Singh Arora"
+              width={72}
+              height={72}
+              sizes="72px"
+              priority
+              className="h-[72px] w-[72px] shrink-0 rounded-sm object-cover saturate-[0.9] lg:hidden"
+            />
             <h1 className="max-w-[13ch] text-[clamp(2.2rem,6.2vw,3.5rem)] font-normal leading-[1.07]">
               Hi, I&apos;m Angad.
             </h1>
@@ -53,7 +64,7 @@ export function Intro() {
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
+                    className="tap text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
                   >
                     {item.label}
                   </a>
@@ -64,14 +75,14 @@ export function Intro() {
         </div>
 
         {/* Headshot and widget share one column width so their edges line up. */}
-        <Reveal delay={80} className="order-first w-[224px] max-w-full lg:order-none">
+        <Reveal delay={80} className="-mt-4 grid gap-x-8 sm:grid-cols-2 lg:mt-0 lg:block lg:w-[224px]">
           <Image
             src="/headshot.png"
-            alt="Angad Singh Arora"
+            alt=""
             width={224}
             height={224}
             priority
-            className="aspect-square w-full rounded-sm object-cover saturate-[0.9] transition-[filter] duration-300 hover:saturate-100"
+            className="hidden aspect-square w-full rounded-sm object-cover saturate-[0.9] transition-[filter] duration-300 hover:saturate-100 lg:block"
           />
           <LastPlayed />
           <GitHubActivity />

@@ -17,7 +17,7 @@ function ThemeToggle() {
       role="switch"
       aria-checked={isDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="-mr-1 flex h-[22px] w-10 items-center rounded-full border border-rule bg-surface px-[3px] transition-colors hover:border-faint"
+      className="tap -mr-1 flex h-[22px] w-10 items-center rounded-full border border-rule bg-surface px-[3px] transition-colors hover:border-faint"
       aria-label="Dark theme"
     >
       <span
@@ -47,7 +47,7 @@ export function Header() {
         <Link
           href="/"
           onClick={scrollHomeToTop}
-          className="font-serif text-[15px] tracking-tight text-ink transition-colors hover:text-accent"
+          className="tap font-serif text-[15px] tracking-tight text-ink transition-colors hover:text-accent"
         >
           Angad Singh Arora
         </Link>

@@ -14,7 +14,7 @@ export function Contact() {
       <Reveal delay={60}>
         <a
           href="mailto:angadsingharora@gmail.com"
-          className="mt-6 inline-block font-serif text-[clamp(1.35rem,3.6vw,1.9rem)] text-ink underline decoration-accent/35 underline-offset-[6px] transition-colors hover:decoration-accent"
+          className="mt-6 inline-block max-w-full font-serif [overflow-wrap:anywhere] text-[clamp(1.35rem,3.6vw,1.9rem)] text-ink underline decoration-accent/35 underline-offset-[6px] transition-colors hover:decoration-accent"
         >
           angadsingharora@gmail.com
         </a>
@@ -31,7 +31,7 @@ export function Contact() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
+                className="tap text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
               >
                 {link.label}
               </a>
