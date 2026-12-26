@@ -11,6 +11,13 @@ type Role = {
 
 const roles: Role[] = [
   {
+    years: "Summer 2027",
+    title: "Software Development Engineering Intern",
+    org: "Amazon Web Services",
+    href: "https://aws.amazon.com/ec2/",
+    note: "Incoming on the EC2 team.",
+  },
+  {
     years: "June to Sep 2026",
     title: "Software Engineering Intern",
     org: "Dosu",
