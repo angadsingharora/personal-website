@@ -4,12 +4,6 @@ import { LastPlayed } from "./LastPlayed";
 import { GitHubActivity } from "./GitHubActivity";
 import { SeattleTime } from "./SeattleTime";
 
-const elsewhere = [
-  { label: "GitHub", href: "https://github.com/angadsingharora" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/angadsingharora1" },
-  { label: "Email", href: "mailto:angadsingharora@gmail.com" },
-];
-
 export function Intro() {
   return (
     <section className="mx-auto max-w-page px-6 pb-14 pt-10 sm:px-8 sm:pb-28 sm:pt-24">
@@ -54,23 +48,6 @@ export function Intro() {
             <p className="mt-8 font-mono text-[11.5px] uppercase tracking-[0.14em] text-faint">
               Seattle · San Francisco · UW CS &amp; Entrepreneurship
             </p>
-          </Reveal>
-
-          <Reveal delay={180}>
-            <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px]">
-              {elsewhere.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="tap text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-ink hover:decoration-accent"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </Reveal>
         </div>
 
